@@ -1,0 +1,55 @@
+# Ivan Song — Portfolio
+
+Personal portfolio site, rebuilt by hand from the Webflow "Home 2025" design.
+Plain HTML, CSS and JavaScript: no build step and no framework.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder so paths behave like production:
+
+```sh
+npx serve .
+# or
+python3 -m http.server 8000
+```
+
+## Structure
+
+```
+index.html          page markup (nav, hero, selected works, work history, contact)
+css/styles.css      all styles; design tokens live in :root at the top
+js/main.js          scroll and hover interactions
+assets/images/      optimised WebP images, SVG icons, favicon
+assets/fonts/       PP Neue Montreal Book, Financier Display Light
+```
+
+## Interactions
+
+| Effect | Where |
+| --- | --- |
+| Smooth scrolling ([Lenis](https://github.com/darkroomengineering/lenis), loaded from jsDelivr) | `js/main.js` |
+| Spinning logo flower | CSS `@keyframes spin` |
+| Gradient below the hero unfolds from `rotateX(84deg)` to flat as it scrolls in | `js/main.js` sets `--bleed-angle` |
+| Nav switches from dark to light text once the dark section is under it | `js/main.js` sets `--nav-*` variables |
+| Progressive blur behind the nav | `.site-nav__blur` (stacked masked backdrop filters) |
+| Case image zoom and "View project" arrow slide on hover | CSS |
+| Work-history column lines grow in on scroll | `.is-grown` added by `js/main.js` |
+| Work-history row highlight and preview card on hover (follows the pointer while scrolling) | `.is-hovered` added by `js/main.js` |
+
+All motion is reduced or disabled when the visitor has "reduce motion" turned on.
+
+## Editing content
+
+- **Case studies**: each is an `<article class="case">` in `index.html`. Images come in
+  500/800/1080/1440 px WebP sizes for `srcset`.
+- **Work history**: each row is a `.job` block. The preview image and avatar for a row are
+  set by the `job__popup-image--<name>` and `job__avatar--<name>` classes in `css/styles.css`.
+
+## Deploying
+
+Any static host works. For GitHub Pages: Settings → Pages → deploy from the `main` branch, root folder.
+
+## Fonts
+
+The fonts are trial versions (PP Neue Montreal from Pangram Pangram, Test Financier Display
+from Klim). Buy web licences before using them on a public production site.

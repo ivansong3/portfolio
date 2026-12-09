@@ -1,156 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ivan Song - Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@200..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ivan Song · Product Designer</title>
+  <meta name="description" content="Ivan Song is a product designer transforming complex use cases into simple but powerful tools.">
+  <meta property="og:title" content="Ivan Song · Product Designer">
+  <meta name="twitter:title" content="Ivan Song · Product Designer">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/webclip.png">
+
+  <link rel="preload" href="assets/fonts/PPNeueMontreal-Book.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/TestFinancierDisplay-Light.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-72CJFPH2WD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-72CJFPH2WD');
+  </script>
+
+  <!-- Smooth scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.1/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 
-<body style="background-color: var(--background-color); color: var(--brand);"
-    class="antialiased h-screen w-screen overflow-hidden m-0 p-0">
-    <div class="grid grid-cols-12 grid-rows-3 gap-x-6 gap-y-0 h-screen w-screen relative">
+<body>
+  <!-- ============ Navigation ============ -->
+  <header class="site-nav" data-nav>
+    <a href="#" class="site-nav__item site-nav__name">Ivan Song</a>
+    <div class="site-nav__item site-nav__role">Product Designer</div>
+    <nav class="site-nav__links" aria-label="Main">
+      <a href="index.html" class="nav-pill is-current" aria-current="page">
+        <img src="assets/images/icon-work.svg" alt="" class="nav-pill__icon">
+        <span>Work</span>
+      </a>
+      <a href="#" class="nav-pill">
+        <img src="assets/images/icon-play.svg" alt="" class="nav-pill__icon">
+        <span>Play</span>
+      </a>
+      <a href="#" class="nav-pill">
+        <img src="assets/images/icon-heart.svg" alt="" class="nav-pill__icon">
+        <span>About</span>
+      </a>
+    </nav>
+    <!-- Progressive blur behind the nav: stacked backdrop blurs with gradient masks -->
+    <div class="site-nav__blur" aria-hidden="true">
+      <div class="blur-layer blur-layer--5"></div>
+      <div class="blur-layer blur-layer--4"></div>
+      <div class="blur-layer blur-layer--3"></div>
+      <div class="blur-layer blur-layer--2"></div>
+      <div class="blur-layer blur-layer--1"></div>
+    </div>
+  </header>
 
-        <!-- Headline Section -->
-        <header class="col-span-5 row-span-1 flex flex-col justify-start items-start pt-6 pl-6 pb-0 pr-0 relative z-10"
-            data-name="Headline">
-            <h1 class="h1 w-full">Transform complex use cases to simple but powerful tools</h1>
-            <div class="mt-3">
-                <span class="paragraph-low">[ Ivan Song @ 2025 ]</span>
-            </div>
-        </header>
-
-        <!-- Background Circle Container -->
-        <div class="col-start-6 col-end-11 row-start-2 flex items-center justify-center pointer-events-none z-0"
-            data-name="BackgroundCircle">
-            <div class="w-full aspect-square rounded-full"
-                style="background: linear-gradient(129deg, #FFEAAB 14.56%, #FFF5D9 45.93%, #FFFDF7 87.88%);"></div>
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="hero__card">
+        <div class="hero__asset hero__asset--logos">
+          <img src="assets/images/hero-logos.webp"
+               srcset="assets/images/hero-logos-500.webp 500w, assets/images/hero-logos.webp 896w"
+               sizes="(max-width: 896px) 100vw, 896px"
+               alt="SAP, Cisco, Blueforce and Goldfish logos arranged as a flower" class="hero__flower" data-spin>
+        </div>
+        <div class="hero__asset hero__asset--photos">
+          <img src="assets/images/hero-photos.webp"
+               srcset="assets/images/hero-photos-500.webp 500w, assets/images/hero-photos.webp 1045w"
+               sizes="(max-width: 1045px) 100vw, 1045px"
+               alt="A fan of three photos of Ivan with friends" class="hero__img">
         </div>
 
-        <!-- Image Section -->
-        <section class="col-span-3 col-start-10 row-span-3 row-start-1 overflow-hidden relative z-10"
-            data-name="ImageSection">
-            <!-- Project Carousel - Centered Container -->
-            <div class="flex flex-col justify-center items-center h-full w-full" data-name="ProjectCarousel">
-                <div class="w-full h-[297.06px] bg-center bg-cover bg-no-repeat project-image project-image-1 flex-shrink-0"
-                    data-name="ProjectImage"></div>
-                <div class="w-full h-[297.06px] bg-center bg-cover bg-no-repeat project-image project-image-2 flex-shrink-0"
-                    data-name="ProjectImage"></div>
-                <div class="w-full h-[297.06px] bg-center bg-cover bg-no-repeat project-image project-image-1 flex-shrink-0"
-                    data-name="ProjectImage"></div>
-                <div class="w-full h-[297.06px] bg-center bg-cover bg-no-repeat project-image project-image-2 flex-shrink-0"
-                    data-name="ProjectImage"></div>
-                <div class="w-full h-[297.06px] bg-center bg-cover bg-no-repeat project-image project-image-1 flex-shrink-0"
-                    data-name="ProjectImage"></div>
-            </div>
-        </section>
+        <div class="hero__text">
+          <h1 class="hero__title">Transforming complex use cases to simple but powerful tools</h1>
+          <p class="hero__intro">I aim to strike the right balance and tradeoffs to solve problems, approaching it with clear communication, product obsession, and an entrepreneurial drive.</p>
+        </div>
 
-        <!-- Navigation Section -->
-        <section class="col-start-1 row-start-2 flex items-center justify-start relative z-10" data-name="NavSection">
-            <nav class="flex flex-col gap-3 justify-start items-start px-0 py-1" data-name="NavGroup">
-                <button
-                    class="flex items-center justify-start gap-2 px-6 py-1 whitespace-nowrap transition-colors hover:bg-[var(--brand)]/5 nav-button-selected"
-                    data-name="NavButton">
-                    <div class="w-6 h-6 flex items-center justify-center" data-name="Work">
-                        <img src="assets/work-icon.svg" alt="Work" class="w-5 h-[18px]">
-                    </div>
-                    <span class="nav-button-text">WORK</span>
-                    <div class="w-2.5 h-2.5 bg-[#0c4832]"></div>
-                </button>
-                <button
-                    class="flex items-center justify-start gap-2 px-6 py-1 w-full whitespace-nowrap transition-colors hover:bg-[var(--brand)]/5 nav-button-default"
-                    data-name="NavButton">
-                    <div class="w-6 h-6 flex items-center justify-center" data-name="Play">
-                        <img src="assets/play-icon.svg" alt="Play" class="w-[18px] h-5">
-                    </div>
-                    <span class="nav-button-text">PLAY</span>
-                </button>
-                <button
-                    class="flex items-center justify-start gap-2 px-6 py-1 w-full whitespace-nowrap transition-colors hover:bg-[var(--brand)]/5 nav-button-default"
-                    data-name="NavButton">
-                    <div class="w-6 h-6 flex items-center justify-center" data-name="Heart">
-                        <img src="assets/heart-icon.svg" alt="About" class="w-5 h-[18px]">
-                    </div>
-                    <span class="nav-button-text">ABOUT</span>
-                </button>
-            </nav>
-        </section>
+        <div class="hero__asset hero__asset--portrait">
+          <img src="assets/images/portrait.svg" alt="Portrait of Ivan Song" class="hero__img" width="225" height="225">
+        </div>
+        <div class="hero__asset hero__asset--sun">
+          <img src="assets/images/sun.svg" alt="" class="hero__img">
+        </div>
+        <div class="hero__asset hero__asset--circles">
+          <img src="assets/images/circles.svg" alt="" class="hero__img">
+        </div>
+      </div>
+    </section>
 
-        <!-- Project Navigation -->
-        <aside class="col-start-7 row-start-2 flex flex-col gap-2.5 justify-center items-start p-0 relative z-10"
-            data-name="CaseNavSection">
-            <div class="flex flex-col h-[170px] justify-between items-start w-full p-0" data-name="ProjectNav">
-                <div class="flex items-center justify-start gap-2.5 w-full px-0 py-1 opacity-30 hover:opacity-100 transition-opacity"
-                    data-name="NavItem">
-                    <span class="project-nav-text flex-grow">BLUEFORCE</span>
-                </div>
-                <div class="flex items-center justify-start gap-2.5 w-full px-0 py-1 opacity-30 hover:opacity-100 transition-opacity"
-                    data-name="NavItem">
-                    <span class="project-nav-text flex-grow">GOLDFISH</span>
-                </div>
-                <div class="flex items-center justify-start gap-2.5 w-full px-0 py-1 opacity-100 rounded-l-[5px]"
-                    data-name="NavItem">
-                    <span class="project-nav-text flex-grow">CISCO</span>
-                </div>
-                <div class="flex items-center justify-start gap-2.5 w-full px-0 py-1 opacity-30 hover:opacity-100 transition-opacity"
-                    data-name="NavItem">
-                    <span class="project-nav-text flex-grow">SAP</span>
-                </div>
-                <div class="flex items-center justify-start gap-2.5 w-full px-0 py-1 opacity-30 hover:opacity-100 transition-opacity"
-                    data-name="NavItem">
-                    <span class="project-nav-text flex-grow">SCOPESTYLE</span>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Case Detail Section -->
-        <section
-            class="col-span-2 row-span-1 col-start-8 row-start-2 flex flex-col justify-center items-start relative z-10"
-            data-name="CaseDetailSection">
-            <div class="flex flex-col h-[170px] justify-between items-start w-full px-0 py-1" data-name="Description">
-                <div class="flex flex-col justify-center w-full">
-                    <p class="paragraph-low">how to simplify license conversion?</p>
-                </div>
-                <div class="h-px w-full relative" data-name="divider">
-                    <img src="assets/divider.svg" alt="" class="w-full h-full">
-                </div>
-                <div class="flex flex-col justify-center w-full">
-                    <p class="paragraph-low">ux design</p>
-                </div>
-                <div class="h-px w-full relative" data-name="divider">
-                    <img src="assets/divider.svg" alt="" class="w-full h-full">
-                </div>
-                <div class="flex flex-col justify-center w-full">
-                    <p class="paragraph-low">b2b software</p>
-                </div>
-                <div class="h-px w-full relative" data-name="divider">
-                    <img src="assets/divider.svg" alt="" class="w-full h-full">
-                </div>
-                <div class="flex flex-col justify-center w-full">
-                    <p class="paragraph-low">desktop</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Paragraph Section -->
-        <footer
-            class="col-span-5 col-start-1 row-start-3 flex items-end justify-start gap-2.5 pb-6 pl-6 pr-0 pt-0 relative z-10"
-            data-name="Paragraph section">
-            <div class="flex flex-col justify-end flex-grow min-w-0">
-                <p class="paragraph-regular">I aim to find elegant ways to solve user problems by striking the right
-                    balance between product, business, and users to design simple and powerful tools. I approach problem
-                    solving with clear, effective communication and a proactive attitude.</p>
-            </div>
-        </footer>
-
-
+    <!-- 3D "sunrise" gradient that unfolds as you scroll into the dark section -->
+    <div class="bleed" data-bleed aria-hidden="true">
+      <div class="bleed__gradient" data-bleed-gradient></div>
     </div>
-</body>
 
+    <div class="dark-section">
+      <!-- ============ Selected works ============ -->
+      <section aria-labelledby="works-title">
+        <div class="section-title">
+          <h2 class="section-title__text" id="works-title">Selected Works</h2>
+        </div>
+
+        <article class="case case--first">
+          <a href="#" class="case__media">
+            <img src="assets/images/case-sap.webp"
+                 srcset="assets/images/case-sap-500.webp 500w, assets/images/case-sap-800.webp 800w, assets/images/case-sap-1080.webp 1080w, assets/images/case-sap.webp 1440w"
+                 sizes="(max-width: 1440px) 50vw, 720px" loading="lazy"
+                 alt="SAP Analytics Cloud AI feature on a laptop" class="case__image">
+          </a>
+          <div class="case__info">
+            <div class="case__tags">
+              <div class="tag tag--sap"><span class="tag__label">SAP</span></div>
+              <div class="tag-group">
+                <div class="tag"><span class="tag__label">AI tool</span></div>
+                <div class="tag"><span class="tag__label">B2B</span></div>
+              </div>
+            </div>
+            <div class="case__body">
+              <div class="case__heading">
+                <h3 class="case__title">What should be AI powered and what shouldn't?</h3>
+                <div class="case__date">[ 2024 ]</div>
+              </div>
+              <div class="case__summary">
+                <p class="case__details">/ concept to shipped in 3 months, increased adoption rate by 14%, demoed to SVP</p>
+                <a href="#" class="case__link">
+                  <span>View Project</span>
+                  <img src="assets/images/arrow.svg" alt="" class="case__link-arrow">
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <a href="#" class="case__media">
+            <img src="assets/images/case-cisco.webp"
+                 srcset="assets/images/case-cisco-500.webp 500w, assets/images/case-cisco-800.webp 800w, assets/images/case-cisco-1080.webp 1080w, assets/images/case-cisco.webp 1440w"
+                 sizes="(max-width: 1440px) 50vw, 720px" loading="lazy"
+                 alt="Cisco license management redesign on a laptop" class="case__image">
+          </a>
+          <div class="case__info">
+            <div class="case__tags">
+              <div class="tag tag--cisco"><span class="tag__label">Cisco</span></div>
+              <div class="tag-group">
+                <div class="tag"><span class="tag__label">License management</span></div>
+                <div class="tag"><span class="tag__label">B2B</span></div>
+              </div>
+            </div>
+            <div class="case__body">
+              <div class="case__heading">
+                <h3 class="case__title">How to simplify 6 years of legacy complexity?</h3>
+                <div class="case__date">[ 2025 ]</div>
+              </div>
+              <div class="case__summary">
+                <p class="case__details">/ concept to shipped in 2 months, improved NPS by 25% - first improvement in 6 years</p>
+                <a href="#" class="case__link">
+                  <span>View Project</span>
+                  <img src="assets/images/arrow.svg" alt="" class="case__link-arrow">
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <a href="#" class="case__media">
+            <img src="assets/images/case-goldfish.webp"
+                 srcset="assets/images/case-goldfish-500.webp 500w, assets/images/case-goldfish-800.webp 800w, assets/images/case-goldfish-1080.webp 1080w, assets/images/case-goldfish.webp 1440w"
+                 sizes="(max-width: 1440px) 50vw, 720px" loading="lazy"
+                 alt="Goldfish note-taking app on two phones" class="case__image">
+          </a>
+          <div class="case__info">
+            <div class="case__tags">
+              <div class="tag tag--goldfish"><span class="tag__label">Goldfish</span></div>
+              <div class="tag-group">
+                <div class="tag"><span class="tag__label">AI tool</span></div>
+                <div class="tag"><span class="tag__label">B2C</span></div>
+              </div>
+            </div>
+            <div class="case__body">
+              <div class="case__heading">
+                <h3 class="case__title">How to never forget a thought?</h3>
+                <div class="case__date">[ 2024 - NOW ]</div>
+              </div>
+              <div class="case__summary">
+                <p class="case__details">/ idea to working product in 8 months, currently beta testing with 100+ users</p>
+                <a href="#" class="case__link">
+                  <span>View Project</span>
+                  <img src="assets/images/arrow.svg" alt="" class="case__link-arrow">
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ Work history ============ -->
+      <section aria-labelledby="history-title">
+        <div class="section-title">
+          <h2 class="section-title__text" id="history-title">Work History</h2>
+        </div>
+
+        <div class="history">
+          <!-- Vertical column lines that grow in when the list scrolls into view -->
+          <div class="history__lines" aria-hidden="true">
+            <div class="history__divider history__divider--1" data-grow></div>
+            <div class="history__divider history__divider--2" data-grow></div>
+            <div class="history__divider history__divider--3" data-grow></div>
+          </div>
+
+          <div class="job" data-job>
+            <div class="job__date">[ 2026 - NOW ]</div>
+            <div class="job__info">
+              <h3 class="job__company">Microsoft</h3>
+              <div class="job__role">/ product designer</div>
+            </div>
+            <div class="job__details">Designing AI experiences for Microsoft Teams.</div>
+            <div class="job__popup" aria-hidden="true">
+              <div class="job__popup-image job__popup-image--microsoft"></div>
+              <div class="job__quote">
+                <div class="job__avatar job__avatar--microsoft"></div>
+                <div class="job__quote-text">Coming soon...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job" data-job>
+            <div class="job__date">[ 2025 ]</div>
+            <div class="job__info">
+              <h3 class="job__company">Cisco</h3>
+              <div class="job__role">/ product designer</div>
+            </div>
+            <div class="job__details">Tackling complexity in license, device, contracts &amp; subscription management.</div>
+            <div class="job__popup" aria-hidden="true">
+              <div class="job__popup-image job__popup-image--cisco"></div>
+              <div class="job__quote">
+                <div class="job__avatar job__avatar--cisco"></div>
+                <div class="job__quote-text">"Ivan is one of the rarest designers I've met...his problem solving skills are extremely impressive"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job" data-job>
+            <div class="job__date">[ 2024 - 2025 ]</div>
+            <div class="job__info">
+              <h3 class="job__company">Blueforce</h3>
+              <div class="job__role">/ lead product designer</div>
+            </div>
+            <div class="job__details">Designing an a web and a mobile software from 0-1 tackling food tracability.</div>
+            <div class="job__popup" aria-hidden="true">
+              <div class="job__popup-image job__popup-image--blueforce"></div>
+              <div class="job__quote">
+                <div class="job__avatar job__avatar--blueforce"></div>
+                <div class="job__quote-text">"Ivan has an unique skill of balancing strategic vision with a keen eye for detail."</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job" data-job>
+            <div class="job__date">[ 2023 - 2024 ]</div>
+            <div class="job__info">
+              <h3 class="job__company">SAP</h3>
+              <div class="job__role">/ UX Designer</div>
+            </div>
+            <div class="job__details">Designing AI experiences for the data visualization tool SAP Analytics Cloud .</div>
+            <div class="job__popup" aria-hidden="true">
+              <div class="job__popup-image job__popup-image--sap"></div>
+              <div class="job__quote">
+                <div class="job__avatar job__avatar--sap"></div>
+                <div class="job__quote-text">"Ivan has an open mindset towards new ideas and trends."</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job" data-job>
+            <div class="job__date">[ 2021 - 2022 ]</div>
+            <div class="job__info">
+              <h3 class="job__company">UBC</h3>
+              <div class="job__role">/ ux designer &amp; researcher</div>
+            </div>
+            <div class="job__details">Creating scalable web experiences and leading large scale user research for services.</div>
+            <div class="job__popup" aria-hidden="true">
+              <div class="job__popup-image job__popup-image--ubc"></div>
+              <div class="job__quote">
+                <div class="job__avatar job__avatar--ubc"></div>
+                <div class="job__quote-text">Forgot to collect quotes :(</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job job--last" data-job>
+            <div class="job__date">[ 2020 - 2021 ]</div>
+            <div class="job__info">
+              <h3 class="job__company">ScopeMedia</h3>
+              <div class="job__role">/ UX Designer</div>
+            </div>
+            <div class="job__details">Designing a visual AI powered fashion e-commerce store.</div>
+            <div class="job__popup" aria-hidden="true">
+              <div class="job__popup-image job__popup-image--scopemedia"></div>
+              <div class="job__quote">
+                <div class="job__avatar job__avatar--scopemedia"></div>
+                <div class="job__quote-text">"Ivan showed exceptional focus and passion for the product."</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ Contact ============ -->
+          <footer class="contact">
+            <a href="#" class="contact__link">ivansong3@gmail.com</a>
+            <a href="#" class="contact__link">LinkedIn</a>
+            <a href="#" class="contact__link">Resume</a>
+            <div class="tag contact__credit"><span class="tag__label">Made in NYC @2025</span></div>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
 </html>
