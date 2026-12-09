@@ -1,0 +1,780 @@
+/* ==========================================================================
+   Ivan Song — portfolio
+   Rebuilt from the Webflow "Home 2025" page.
+
+   Layout overview
+   - .site-nav      sticky 12-column top bar with progressive blur
+   - .hero          dotted background + bordered 12-column card
+   - .bleed         gradient that unfolds in 3D on scroll (js/main.js)
+   - .dark-section  "Selected Works" cases + "Work History" table
+   ========================================================================== */
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("../assets/fonts/PPNeueMontreal-Book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Financier Display";
+  src: url("../assets/fonts/TestFinancierDisplay-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  --green-black: #0f1311;
+  --green-white: #fafdfc;
+  --text-grey: #afb2b1;
+  --text-dark: #333;
+  --page-bg: #eeefef;
+  --line-dark: #2b2f2d;
+  --row-hover: #161917;
+
+  --font-sans: "PP Neue Montreal", "Trebuchet MS", sans-serif;
+  --font-serif: "Financier Display", "Times New Roman", serif;
+
+  --gutter: 24px;
+  --nav-height: 64px;
+
+  /* Nav colours — updated by js/main.js as the dark section scrolls under the nav */
+  --nav-fg: var(--green-black);
+  --nav-border: #cdd0cd;
+  --nav-contrast: 100%;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--page-bg);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Lenis smooth-scroll recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  align-content: space-between;
+  width: 100%;
+  height: var(--nav-height);
+  padding: 16px var(--gutter) var(--gutter);
+}
+
+.site-nav__item {
+  grid-row: 1;
+  position: relative;
+  z-index: 10;
+  align-self: center;
+  color: var(--nav-fg);
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+}
+
+.site-nav__name {
+  grid-column: 1 / span 2;
+}
+
+.site-nav__role {
+  grid-column: 7 / 10;
+}
+
+.site-nav__links {
+  position: relative;
+  z-index: 10;
+  grid-row: 1; /* overlaps the role's columns on purpose */
+  grid-column: 9 / 13;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 12px;
+  border: 1px solid var(--nav-border);
+  border-radius: 999px;
+  color: var(--nav-fg);
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  filter: contrast(var(--nav-contrast));
+  transition: padding 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.nav-pill:active {
+  padding: 0 20px;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.nav-pill.is-current {
+  border: none;
+  border-radius: 0;
+  color: var(--green-white);
+  background-color: var(--green-black);
+  background-image: linear-gradient(#4a4e4c, #0f1311);
+}
+
+/* Icons are in the markup but hidden in the current design */
+.nav-pill__icon {
+  display: none;
+}
+
+/* Progressive blur: five stacked backdrop blurs, each masked to a band */
+.site-nav__blur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: 80px;
+  pointer-events: none;
+}
+
+.blur-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.blur-layer--1 {
+  z-index: 1;
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  --mask: linear-gradient(to top, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.3) 8%, rgb(255 255 255 / 0.7) 15%, #fff 25%, #fff 45%, rgb(255 255 255 / 0.7) 55%, rgb(255 255 255 / 0.3) 62%, rgb(255 255 255 / 0) 70%);
+}
+
+.blur-layer--2 {
+  z-index: 2;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  --mask: linear-gradient(to top, rgb(255 255 255 / 0) 20%, rgb(255 255 255 / 0.3) 30%, rgb(255 255 255 / 0.7) 40%, #fff 50%, #fff 65%, rgb(255 255 255 / 0.7) 75%, rgb(255 255 255 / 0.3) 82%, rgb(255 255 255 / 0) 90%);
+}
+
+.blur-layer--3 {
+  z-index: 3;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  --mask: linear-gradient(to top, rgb(255 255 255 / 0) 50%, rgb(255 255 255 / 0.3) 60%, rgb(255 255 255 / 0.7) 70%, #fff 80%, #fff 92%, rgb(255 255 255 / 0.7) 96%, rgb(255 255 255 / 0.3) 98%, rgb(255 255 255 / 0) 100%);
+}
+
+.blur-layer--4 {
+  z-index: 4;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  --mask: linear-gradient(to top, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / 0.3) 80%, rgb(255 255 255 / 0.7) 88%, #fff 95%, #fff 100%);
+}
+
+.blur-layer--5 {
+  z-index: 4;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  --mask: linear-gradient(to top, rgb(255 255 255 / 0) 85%, rgb(255 255 255 / 0.5) 92%, #fff 98%, #fff 100%);
+}
+
+.blur-layer {
+  -webkit-mask: var(--mask);
+  mask: var(--mask);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 112px);
+  background-color: var(--page-bg);
+  background-image: radial-gradient(circle, #dbdedc 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+}
+
+.hero__card {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 1fr auto 1fr;
+  gap: 32px var(--gutter);
+  align-content: start;
+  height: 100%;
+  margin: 0 var(--gutter);
+  padding: 32px var(--gutter);
+  border: 2px solid #e3e3e3;
+  border-radius: 24px;
+}
+
+.hero__asset {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.hero__asset--logos {
+  grid-area: 1 / 2 / 2 / 4;
+  justify-self: center;
+}
+
+.hero__asset--photos {
+  grid-area: 1 / 9 / 2 / 12;
+}
+
+.hero__asset--portrait {
+  grid-area: 3 / 2 / 4 / 4;
+}
+
+.hero__asset--sun {
+  grid-area: 3 / 6 / 4 / 8;
+}
+
+.hero__asset--circles {
+  grid-area: 3 / 10 / 4 / 12;
+}
+
+.hero__img,
+.hero__flower {
+  display: block;
+  max-height: 100%;
+}
+
+.hero__flower {
+  align-self: stretch;
+  animation: spin 3.5s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero__text {
+  grid-area: 2 / 3 / 3 / 11;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.hero__title {
+  max-width: 570px;
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 54px;
+  text-align: center;
+}
+
+.hero__intro {
+  max-width: 513px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Bleed (scroll-driven 3D gradient)
+   ========================================================================== */
+.bleed {
+  position: relative;
+  height: 127.5vw;
+  overflow: hidden;
+  background-image: linear-gradient(transparent 75%, var(--green-black) 80%, var(--green-black));
+}
+
+.bleed__gradient {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  background: url("../assets/images/bleed-gradient.webp") 50% 0 / cover;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  /* Starting angle; js/main.js animates --bleed-angle from 84deg to 0 */
+  transform: rotateX(var(--bleed-angle, 84deg));
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Dark section
+   ========================================================================== */
+.dark-section {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--gutter);
+  background-color: var(--green-black);
+}
+
+.section-title {
+  width: 100%;
+  height: 7.5vw;
+  margin-top: 220px;
+  overflow: hidden;
+}
+
+.section-title__text {
+  color: var(--green-white);
+  font-family: var(--font-sans);
+  font-size: 13vw;
+  font-weight: 400;
+  line-height: 10vw;
+}
+
+/* ---------- Case studies ---------- */
+.case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  margin-top: 180px;
+}
+
+.case--first {
+  margin-top: 40px;
+}
+
+.case__media {
+  display: inline-block;
+  max-width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.case__image {
+  width: 100%;
+  transition: transform 0.4s cubic-bezier(0, 0, 0.58, 1);
+}
+
+.case__media:hover .case__image {
+  transform: scale(1.025);
+  transition-duration: 0.3s;
+}
+
+.case__info,
+.case__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gutter);
+}
+
+.case__tags {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line-dark);
+}
+
+.tag {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: flex-start;
+  height: 20px;
+  padding: 0 24px;
+  background-color: var(--line-dark);
+}
+
+.tag--sap {
+  background-image: linear-gradient(90deg, #01adee, #0166b3);
+}
+
+.tag--cisco {
+  background-image: linear-gradient(90deg, #e42a47, #83091c);
+}
+
+.tag--goldfish {
+  background-image: linear-gradient(90deg, #f4912a, #ff681c);
+}
+
+.tag__label {
+  color: var(--green-white);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 26px;
+  text-transform: uppercase;
+}
+
+.tag-group {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+/* Bridge that visually joins the two tags in a group */
+.tag-group::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: calc(30% + 4px);
+  height: 4px;
+  background: var(--line-dark);
+  transform: translateY(-50%);
+}
+
+.case__heading,
+.case__summary {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--gutter);
+}
+
+.case__summary {
+  overflow: hidden; /* clips the arrow until hover */
+}
+
+.case__title {
+  grid-column: span 4;
+  color: var(--green-white);
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 42px;
+}
+
+.case__date {
+  grid-area: 1 / 5 / 2 / 7;
+  justify-self: end;
+  color: var(--green-white);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.case__details {
+  grid-column: span 3;
+  color: var(--text-grey);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.case__link {
+  grid-area: 1 / 5 / 2 / 7;
+  align-self: end;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  color: var(--green-white);
+  font-size: 14px;
+  line-height: 24px;
+  text-transform: uppercase;
+  /* Arrow sits 15px off the edge (clipped) and slides in on hover */
+  transform: translateX(15px);
+  transition: transform 0.25s cubic-bezier(0, 0, 0.58, 1);
+}
+
+.case__link:hover {
+  transform: translateX(0);
+}
+
+.case__link-arrow {
+  display: block;
+  height: 24px;
+}
+
+/* ---------- Work history ---------- */
+.history {
+  position: relative;
+  display: flow-root; /* keep the footer's bottom margin inside, so the lines reach it */
+  margin-top: 40px;
+}
+
+/* Overlay grid matching the 4 table columns; holds the vertical lines */
+.history__lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--gutter);
+  pointer-events: none;
+}
+
+/* Vertical column lines; js/main.js adds .is-grown when scrolled into view */
+.history__divider {
+  position: relative;
+  justify-self: start;
+  width: 1px;
+  height: 0%;
+  border-left: 1px solid #1b1e1c;
+  transition: height 1.75s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.history__divider--1 {
+  grid-column: 2;
+}
+
+.history__divider--2 {
+  grid-column: 3;
+  transition-delay: 0.6s;
+}
+
+.history__divider--3 {
+  grid-column: 4;
+  transition-delay: 0.3s;
+}
+
+.history__divider.is-grown {
+  height: 100%;
+}
+
+/* Glow at the tip of each growing line */
+.history__divider::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  width: 1px;
+  height: 15px;
+  background: linear-gradient(to top, #fff 0%, rgb(255 255 255 / 0.8) 20%, rgb(255 255 255 / 0.4) 50%, rgb(255 255 255 / 0) 100%);
+  box-shadow: 0 0 15px rgb(255 255 255 / 0.9), 0 0 30px rgb(255 255 255 / 0.6), 0 0 45px rgb(255 255 255 / 0.3);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.history__divider.is-grown::after {
+  opacity: 1;
+}
+
+.job {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter);
+  padding: 24px 0;
+  border-top: 1px solid var(--line-dark);
+  color: var(--text-grey);
+  background-color: rgb(15 19 17 / 0);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.job--last {
+  border-bottom: 1px solid var(--line-dark);
+}
+
+/* Hover state is a class (set in js/main.js) so it also tracks the
+   pointer while the page is smooth-scrolling underneath it. */
+.job.is-hovered {
+  z-index: 15;
+  color: var(--green-white);
+  background-color: var(--row-hover);
+}
+
+.job__date {
+  grid-area: 1 / 1;
+  justify-self: start;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.job__info {
+  grid-area: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.job__company {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 38px;
+}
+
+.job__role {
+  font-size: 13px;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.job__details {
+  grid-area: 1 / 3;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* Preview card that fades in over the last column on hover */
+.job__popup {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: 100;
+  grid-area: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: calc(100% - 4px);
+  margin-left: 4px;
+  background-color: var(--green-black);
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(-50%) translateZ(0);
+  pointer-events: none;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.job.is-hovered .job__popup {
+  opacity: 1;
+  filter: blur(0);
+  transition-duration: 0.2s, 0.3s;
+}
+
+.job__popup-image {
+  height: 200px;
+  border-radius: 8px;
+  background: 0% 50% / cover no-repeat;
+}
+
+.job__popup-image--microsoft { background-image: url("../assets/images/job-microsoft.webp"); background-position: 50%; }
+.job__popup-image--cisco { background-color: #83b7ff; background-image: url("../assets/images/job-cisco.webp"); }
+.job__popup-image--blueforce { background-color: #b3f1ac; background-image: url("../assets/images/job-blueforce.webp"); }
+.job__popup-image--sap { background-color: #7dbbee; background-image: url("../assets/images/job-sap.webp"); }
+.job__popup-image--ubc { background-color: #ffafaf; background-image: url("../assets/images/job-ubc.webp"); }
+.job__popup-image--scopemedia { background-color: #f7c473; background-image: url("../assets/images/job-scopemedia.webp"); background-position: 50%; }
+
+.job__quote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.job__avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #fff 50% / cover no-repeat;
+}
+
+.job__avatar--microsoft { background-image: url("../assets/images/avatar-microsoft.webp"); }
+.job__avatar--cisco { background-image: url("../assets/images/avatar-cisco.webp"); }
+.job__avatar--blueforce { background-image: url("../assets/images/avatar-blueforce.webp"); background-size: 41px; background-repeat: repeat; }
+.job__avatar--sap { background-image: url("../assets/images/avatar-sap.webp"); }
+.job__avatar--ubc { background-image: url("../assets/images/avatar-ubc.webp"); background-size: 26px; }
+.job__avatar--scopemedia { background-image: url("../assets/images/avatar-scopemedia.webp"); background-size: 40px; }
+
+.job__quote-text {
+  color: var(--green-white);
+  font-size: 15px;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter);
+  margin: 300px 0 24px;
+}
+
+.contact__link {
+  padding: 4px 0;
+  color: var(--text-grey);
+  text-transform: uppercase;
+}
+
+.contact__link:hover {
+  color: var(--green-white);
+}
+
+.contact__credit {
+  grid-column: 4;
+  justify-self: end;
+}
+
+/* ==========================================================================
+   Large screens (Webflow's 1280px+ breakpoint)
+   ========================================================================== */
+@media (min-width: 1280px) {
+  .hero {
+    height: calc(100vh - 112px);
+  }
+
+  .hero__text {
+    grid-area: 2 / 4 / 3 / 10;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero__flower {
+    animation: none;
+  }
+
+  .history__divider {
+    transition: none;
+  }
+}
