@@ -296,6 +296,7 @@ html.lenis body {
 .hero__flower {
   display: block;
   max-height: 100%;
+  object-fit: contain; /* never distort when the column is narrower than the row is tall */
 }
 
 .hero__flower {
@@ -452,6 +453,7 @@ html.lenis body {
 }
 
 .tag__label {
+  white-space: nowrap;
   color: var(--green-white);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -522,6 +524,7 @@ html.lenis body {
   align-items: center;
   gap: 4px;
   overflow: hidden;
+  white-space: nowrap;
   color: var(--green-white);
   font-size: 14px;
   line-height: 24px;
@@ -763,6 +766,290 @@ html.lenis body {
 
   .hero__text {
     grid-area: 2 / 4 / 3 / 10;
+  }
+}
+
+/* ==========================================================================
+   Touch screens: no hover, so show the "View project" arrow
+   ========================================================================== */
+@media (hover: none) {
+  .case__link {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Tablet (991px and below)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-content: normal;
+  }
+
+  .site-nav__links {
+    flex: none;
+  }
+
+  .hero__asset--logos {
+    grid-area: 1 / 2 / 2 / 6;
+  }
+
+  .hero__asset--photos {
+    grid-area: 1 / 8 / 2 / 12;
+  }
+
+  .hero__text {
+    grid-area: 2 / 2 / 3 / 12;
+  }
+
+  .hero__asset--portrait {
+    grid-area: 3 / 2 / 4 / 5;
+  }
+
+  .hero__asset--sun {
+    grid-area: 3 / 5 / 4 / 9;
+  }
+
+  .hero__asset--circles {
+    grid-area: 3 / 9 / 4 / 12;
+  }
+
+  .hero__title {
+    font-size: 40px;
+    line-height: 46px;
+  }
+
+  .section-title {
+    margin-top: 160px;
+  }
+
+  .case {
+    margin-top: 120px;
+  }
+
+  .case__title,
+  .job__company {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .case__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .case__date {
+    order: -1;
+    justify-self: start;
+  }
+
+  .case__summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .case__details {
+    grid-column: 1;
+  }
+
+  .case__link {
+    grid-area: 1 / 2;
+  }
+
+  .contact {
+    margin-top: 200px;
+  }
+}
+
+/* ==========================================================================
+   Mobile (767px and below)
+   ========================================================================== */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .site-nav__role {
+    display: none;
+  }
+
+  .nav-pill {
+    padding: 0 10px;
+  }
+
+  /* Hero: logos + photos on top, text, then the three small pictures */
+  .hero {
+    height: auto;
+    min-height: calc(100svh - 112px);
+  }
+
+  .hero__card {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 140px auto 110px;
+    gap: 28px 12px;
+    align-content: center;
+    padding: 28px 16px;
+    border-radius: 20px;
+  }
+
+  .hero__asset--logos {
+    grid-area: 1 / 1 / 2 / 4;
+  }
+
+  .hero__asset--photos {
+    grid-area: 1 / 4 / 2 / 7;
+  }
+
+  .hero__text {
+    grid-area: 2 / 1 / 3 / 7;
+    margin-bottom: 0;
+    gap: 12px;
+  }
+
+  .hero__title {
+    font-size: 32px;
+    line-height: 38px;
+    text-wrap: balance;
+  }
+
+  .hero__intro {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .hero__asset--portrait {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+
+  .hero__asset--sun {
+    grid-area: 3 / 3 / 4 / 5;
+  }
+
+  .hero__asset--circles {
+    grid-area: 3 / 5 / 4 / 7;
+  }
+
+  .section-title {
+    margin-top: 112px;
+  }
+
+  /* Cases stack: image, then details */
+  .case {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 88px;
+  }
+
+  .case--first {
+    margin-top: 24px;
+  }
+
+  .case__media {
+    border-radius: 12px;
+  }
+
+  .case__info {
+    gap: 20px;
+  }
+
+  .case__tags {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    padding: 0 12px;
+  }
+
+  .case__body {
+    gap: 16px;
+  }
+
+  .case__title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .case__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .case__link {
+    align-self: flex-end;
+  }
+
+  /* Work history: company + date on one line, description below */
+  .history__lines {
+    display: none;
+  }
+
+  .job {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+    padding: 20px 0;
+  }
+
+  .job__info {
+    grid-area: 1 / 1;
+  }
+
+  .job__date {
+    grid-area: 1 / 2;
+    justify-self: end;
+    font-size: 13px;
+  }
+
+  .job__details {
+    grid-area: 2 / 1 / 3 / 3;
+    max-width: 480px;
+  }
+
+  .job__company {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .job__popup {
+    display: none;
+  }
+
+  .contact {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px var(--gutter);
+    margin-top: 120px;
+  }
+
+  .contact__credit {
+    grid-column: 2;
+    align-self: center;
+  }
+}
+
+/* ==========================================================================
+   Small phones (479px and below)
+   ========================================================================== */
+@media (max-width: 479px) {
+  .hero__card {
+    grid-template-rows: 112px auto 92px;
+  }
+
+  .hero__title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .contact__link:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .contact__credit {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 16px;
   }
 }
 

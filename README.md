@@ -38,6 +38,17 @@ assets/fonts/       PP Neue Montreal Book, Financier Display Light
 
 All motion is reduced or disabled when the visitor has "reduce motion" turned on.
 
+## Responsive layout
+
+Desktop (992px and up) is the Webflow design. Below that, `css/styles.css` adds:
+
+- **Tablet (991px and below)**: larger hero pictures, smaller headings, and the case date above its title.
+- **Mobile (767px and below)**: a 6-column hero (pictures, text, then three small pictures),
+  stacked case studies, work-history rows with the company and dates on one line, and no column
+  lines or hover previews. The nav hides "Product Designer".
+- **Small phones (479px and below)**: tighter hero and a stacked footer.
+- **Touch screens**: the "View project" arrow is always shown.
+
 ## Editing content
 
 - **Case studies**: each is an `<article class="case">` in `index.html`. Images come in
