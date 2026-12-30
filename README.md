@@ -43,6 +43,7 @@ All motion is reduced or disabled when the visitor has "reduce motion" turned on
 Desktop (992px and up) is the Webflow design. Below that, `css/styles.css` adds:
 
 - **Tablet (991px and below)**: larger hero pictures, smaller headings, and the case date above its title.
+  With a mouse or trackpad (768–991px), the work-history preview card follows the cursor.
 - **Mobile (767px and below)**: a 6-column hero (pictures, text, then three small pictures),
   stacked case studies, work-history rows with the company and dates on one line, and no column
   lines or hover previews. The nav hides "Product Designer".

@@ -6,6 +6,7 @@
  * 3. Nav colour: nav text/borders switch to light once the dark section is under the nav
  * 4. Work-history column lines grow in when the list scrolls into view
  * 5. Work-history row hover that keeps tracking the pointer while the page scrolls
+ *    (on tablets the preview card follows the cursor instead of sitting in the last column)
  *
  * Simpler hover effects (case image zoom, "View project" arrow) and the spinning
  * logo flower are pure CSS — see css/styles.css.
@@ -122,11 +123,35 @@
   let hovered = null;
   let pointer = null;
 
+  // Tablet widths: the preview card floats beside the cursor (see css/styles.css).
+  const followCursor = window.matchMedia('(min-width: 768px) and (max-width: 991px)');
+  const CURSOR_OFFSET = 20;
+  const EDGE = 16;
+
+  function positionPopup() {
+    if (!hovered || !pointer || !followCursor.matches) return;
+    const popup = hovered.querySelector('.job__popup');
+    if (!popup) return;
+    const w = popup.offsetWidth;
+    const h = popup.offsetHeight;
+    // Right of the cursor, or left of it when there isn't room.
+    let x = pointer.x + CURSOR_OFFSET;
+    if (x + w > window.innerWidth - EDGE) x = pointer.x - CURSOR_OFFSET - w;
+    // Vertically centred on the cursor, kept on screen below the nav.
+    const top = nav ? nav.offsetHeight : 0;
+    const y = clamp(pointer.y - h / 2, top + EDGE, window.innerHeight - h - EDGE);
+    popup.style.setProperty('--popup-x', `${Math.round(x)}px`);
+    popup.style.setProperty('--popup-y', `${Math.round(y)}px`);
+  }
+
   function setHovered(row) {
     if (row === hovered) return;
     if (hovered) hovered.classList.remove('is-hovered');
     hovered = row;
-    if (row) row.classList.add('is-hovered');
+    if (row) {
+      positionPopup(); // place it before it fades in
+      row.classList.add('is-hovered');
+    }
   }
 
   // Re-check which row is under the (stationary) pointer as content scrolls past it.
@@ -143,7 +168,10 @@
         if (hovered === row) setHovered(null);
       });
     });
-    document.addEventListener('mousemove', (e) => { pointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
+    document.addEventListener('mousemove', (e) => {
+      pointer = { x: e.clientX, y: e.clientY };
+      positionPopup();
+    }, { passive: true });
     document.addEventListener('mouseleave', () => { pointer = null; setHovered(null); });
     window.addEventListener('scroll', () => requestAnimationFrame(syncHoverToPointer), { passive: true });
   }
