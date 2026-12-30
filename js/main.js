@@ -6,7 +6,7 @@
  * 3. Nav colour: nav text/borders switch to light once the dark section is under the nav
  * 4. Work-history column lines grow in when the list scrolls into view
  * 5. Work-history row hover that keeps tracking the pointer while the page scrolls
- *    (on tablets the preview card follows the cursor instead of sitting in the last column)
+ *    (on the narrow 2-column layout the preview card follows the cursor instead)
  *
  * Simpler hover effects (case image zoom, "View project" arrow) and the spinning
  * logo flower are pure CSS — see css/styles.css.
@@ -123,8 +123,8 @@
   let hovered = null;
   let pointer = null;
 
-  // Tablet widths: the preview card floats beside the cursor (see css/styles.css).
-  const followCursor = window.matchMedia('(min-width: 768px) and (max-width: 991px)');
+  // Narrow (2-column) layout: the preview card floats beside the cursor (see css/styles.css).
+  const followCursor = window.matchMedia('(max-width: 767px)');
   const CURSOR_OFFSET = 20;
   const EDGE = 16;
 

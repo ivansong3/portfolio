@@ -864,23 +864,6 @@ html.lenis body {
   }
 }
 
-/* Tablet with a mouse or trackpad: the preview card follows the cursor
-   (js/main.js sets --popup-x / --popup-y) instead of sitting in the last column */
-@media (min-width: 768px) and (max-width: 991px) and (hover: hover) {
-  .job__popup {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: auto;
-    width: 280px;
-    margin: 0;
-    padding: 8px 8px 12px;
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
-    transform: translate3d(var(--popup-x, 0), var(--popup-y, 0), 0);
-  }
-}
-
 /* ==========================================================================
    Mobile (767px and below)
    ========================================================================== */
@@ -1030,6 +1013,7 @@ html.lenis body {
     line-height: 32px;
   }
 
+  /* No hover on touch phones, so no preview card */
   .job__popup {
     display: none;
   }
@@ -1043,6 +1027,25 @@ html.lenis body {
   .contact__credit {
     grid-column: 2;
     align-self: center;
+  }
+}
+
+/* Narrow (2-column) layout with a mouse or trackpad: the preview card follows
+   the cursor (js/main.js sets --popup-x / --popup-y), since there is no 4th
+   column for it to sit in */
+@media (max-width: 767px) and (hover: hover) {
+  .job__popup {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    width: 280px;
+    margin: 0;
+    padding: 8px 8px 12px;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+    transform: translate3d(var(--popup-x, 0), var(--popup-y, 0), 0);
   }
 }
 
