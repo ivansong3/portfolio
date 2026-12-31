@@ -29,6 +29,7 @@ assets/fonts/       PP Neue Montreal Book, Financier Display Light
 | --- | --- |
 | Smooth scrolling ([Lenis](https://github.com/darkroomengineering/lenis), loaded from jsDelivr) | `js/main.js` |
 | Spinning logo flower; drag it to spin it faster and it eases back to normal speed (easter egg) | `js/main.js` (CSS `@keyframes spin` without JS) |
+| Hero photos sit stacked and spring out into a fan on hover (always fanned on touch screens) | CSS (`.hero__photo`) |
 | Gradient below the hero unfolds from `rotateX(84deg)` to flat as it scrolls in | `js/main.js` sets `--bleed-angle` |
 | Nav switches from dark to light text once the dark section is under it | `js/main.js` sets `--nav-*` variables |
 | Progressive blur behind the nav | `.site-nav__blur` (stacked masked backdrop filters) |

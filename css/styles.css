@@ -199,36 +199,36 @@ html.lenis body {
 
 .blur-layer--1 {
   z-index: 1;
-  -webkit-backdrop-filter: blur(1px);
-  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
   --mask: linear-gradient(to top, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.3) 8%, rgb(255 255 255 / 0.7) 15%, #fff 25%, #fff 45%, rgb(255 255 255 / 0.7) 55%, rgb(255 255 255 / 0.3) 62%, rgb(255 255 255 / 0) 70%);
 }
 
 .blur-layer--2 {
   z-index: 2;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
   --mask: linear-gradient(to top, rgb(255 255 255 / 0) 20%, rgb(255 255 255 / 0.3) 30%, rgb(255 255 255 / 0.7) 40%, #fff 50%, #fff 65%, rgb(255 255 255 / 0.7) 75%, rgb(255 255 255 / 0.3) 82%, rgb(255 255 255 / 0) 90%);
 }
 
 .blur-layer--3 {
   z-index: 3;
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   --mask: linear-gradient(to top, rgb(255 255 255 / 0) 50%, rgb(255 255 255 / 0.3) 60%, rgb(255 255 255 / 0.7) 70%, #fff 80%, #fff 92%, rgb(255 255 255 / 0.7) 96%, rgb(255 255 255 / 0.3) 98%, rgb(255 255 255 / 0) 100%);
 }
 
 .blur-layer--4 {
   z-index: 4;
-  -webkit-backdrop-filter: blur(9px);
-  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   --mask: linear-gradient(to top, rgb(255 255 255 / 0) 70%, rgb(255 255 255 / 0.3) 80%, rgb(255 255 255 / 0.7) 88%, #fff 95%, #fff 100%);
 }
 
 .blur-layer--5 {
   z-index: 4;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   --mask: linear-gradient(to top, rgb(255 255 255 / 0) 85%, rgb(255 255 255 / 0.5) 92%, #fff 98%, #fff 100%);
 }
 
@@ -244,6 +244,7 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   height: calc(100svh - 112px);
+  min-height: 780px; /* the pictures share the leftover height, so don't let short windows shrink them */
   background-color: var(--page-bg);
   background-image: radial-gradient(circle, #dbdedc 1.5px, transparent 1.5px);
   background-size: 32px 32px;
@@ -282,6 +283,52 @@ html.lenis body {
 
 .hero__asset--portrait {
   grid-area: 3 / 2 / 4 / 4;
+}
+
+/* Photo fan: three same-size transparent layers in one grid cell. With a mouse
+   they rest stacked and spring out to the full fan on hover. Touch screens and
+   reduced motion always show the full fan. */
+.hero__asset--photos {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero__photo {
+  grid-area: 1 / 1;
+}
+
+/* Never moves and spans the whole fan, so the hover area stays steady */
+.hero__photo--center {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero__photo--left,
+  .hero__photo--right {
+    transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .hero__photo--left {
+    transform-origin: 18% 48%;
+    transform: translateX(12%) rotate(5deg);
+  }
+
+  .hero__photo--right {
+    transform-origin: 82% 50%;
+    transform: translateX(-12%) rotate(-5deg);
+  }
+
+  .hero__asset--photos:hover .hero__photo--left,
+  .hero__asset--photos:hover .hero__photo--right {
+    transform: translateX(0) rotate(0deg);
+    /* Spring with about 10% overshoot (damping ratio 0.6) */
+    transition-duration: 0.7s;
+    transition-timing-function: linear(0, 0.034, 0.121, 0.239, 0.374, 0.511, 0.64, 0.757, 0.856, 0.936, 0.998, 1.043, 1.072, 1.089, 1.095, 1.093, 1.086, 1.075, 1.062, 1.049, 1.037, 1.025, 1.016, 1.008, 1.001, 0.997, 0.994, 0.992, 0.991, 0.991, 0.992, 0.993, 1);
+  }
 }
 
 .hero__asset--sun {
@@ -581,7 +628,7 @@ html.lenis body {
   width: 1px;
   height: 0%;
   border-left: 1px solid #1b1e1c;
-  transition: height 1.75s cubic-bezier(0.42, 0, 0.58, 1);
+  transition: height 3s cubic-bezier(0.7, 0, 0.25, 1); /* slow start, then glides to a stop */
 }
 
 .history__divider--1 {
