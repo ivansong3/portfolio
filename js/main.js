@@ -184,7 +184,7 @@
     const IDLE_SPEED = reduceMotion ? 0 : 360 / 3.5; // deg/s, same as the CSS animation
     const MAX_SPEED = 1800; // deg/s; much faster and the petals strobe
     const FLING_BOOST = 1.5; // makes a flick feel livelier than the raw hand speed
-    const SLOWDOWN = 2; // seconds; higher = coasts for longer
+    const SLOWDOWN = 1.3; // seconds; higher = coasts for longer
     const SAMPLE_MS = 100; // hand speed is measured over the last 100ms of the drag
 
     let angle = 0;
