@@ -556,9 +556,9 @@ html.lenis body {
   grid-column: span 4;
   color: var(--green-white);
   font-family: var(--font-serif);
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 300;
-  line-height: 42px;
+  line-height: 36px;
 }
 
 .case__date {
@@ -890,11 +890,7 @@ html.lenis body {
     margin-top: 120px;
   }
 
-  .case__title {
-    font-size: 28px;
-    line-height: 34px;
-  }
-
+  .case__title,
   .job__company {
     font-size: 26px;
     line-height: 32px;
@@ -1032,8 +1028,8 @@ html.lenis body {
   }
 
   .case__title {
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 24px;
+    line-height: 30px;
   }
 
   .case__summary {
