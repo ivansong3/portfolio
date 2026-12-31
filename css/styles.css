@@ -711,9 +711,9 @@ html.lenis body {
 
 .job__company {
   font-family: var(--font-serif);
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 300;
-  line-height: 38px;
+  line-height: 34px;
 }
 
 .job__role {
@@ -890,10 +890,14 @@ html.lenis body {
     margin-top: 120px;
   }
 
-  .case__title,
-  .job__company {
+  .case__title {
     font-size: 28px;
     line-height: 34px;
+  }
+
+  .job__company {
+    font-size: 26px;
+    line-height: 32px;
   }
 
   .case__heading {
@@ -1069,8 +1073,8 @@ html.lenis body {
   }
 
   .job__company {
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 24px;
+    line-height: 30px;
   }
 
   /* No hover on touch phones, so no preview card */
