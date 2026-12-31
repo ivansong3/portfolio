@@ -8,8 +8,10 @@
  * 5. Work-history row hover that keeps tracking the pointer while the page scrolls
  *    (on the narrow 2-column layout the preview card follows the cursor instead)
  *
- * Simpler hover effects (case image zoom, "View project" arrow) and the spinning
- * logo flower are pure CSS — see css/styles.css.
+ * 6. Spinning logo flower: drag it to spin it faster; it eases back to its normal speed
+ *
+ * Simpler hover effects (case image zoom, "View project" arrow) are pure CSS —
+ * see css/styles.css. Without JS the flower still spins with a CSS animation.
  */
 (function () {
   'use strict';
@@ -174,5 +176,76 @@
     }, { passive: true });
     document.addEventListener('mouseleave', () => { pointer = null; setHovered(null); });
     window.addEventListener('scroll', () => requestAnimationFrame(syncHoverToPointer), { passive: true });
+  }
+
+  /* ---------- 6. Spinning flower (drag-to-spin easter egg) ---------- */
+  const flower = document.querySelector('[data-spin]');
+  if (flower && window.PointerEvent) {
+    const BASE_SPEED = reduceMotion ? 0 : 360 / 3.5; // deg/s, same as the old CSS spin
+    const MAX_SPEED = 2880; // deg/s, so a hard fling stays readable
+    const SETTLE_TIME = 3.5; // s, how long a fling takes to mostly wear off
+
+    let angle = 0;
+    let speed = BASE_SPEED;
+    let dragging = false;
+    let lastPointerAngle = 0;
+    let lastMoveTime = 0;
+    let lastFrame = performance.now();
+
+    const pointerAngle = (e) => {
+      const r = flower.getBoundingClientRect();
+      return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI;
+    };
+    // Smallest signed difference between two angles, in degrees.
+    const angleDelta = (a, b) => ((a - b + 540) % 360) - 180;
+
+    flower.classList.add('is-draggable');
+
+    flower.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastPointerAngle = pointerAngle(e);
+      lastMoveTime = e.timeStamp;
+      speed = 0; // grabbing it stops it, like catching a pinwheel
+      flower.setPointerCapture(e.pointerId);
+      flower.classList.add('is-dragging');
+      e.preventDefault();
+    });
+
+    flower.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const a = pointerAngle(e);
+      const d = angleDelta(a, lastPointerAngle);
+      const dt = Math.max(1, e.timeStamp - lastMoveTime) / 1000;
+      angle += d;
+      // Smoothed angular speed of the hand, used as the fling speed on release.
+      speed = clamp(lerp(speed, d / dt, 0.5), -MAX_SPEED, MAX_SPEED);
+      lastPointerAngle = a;
+      lastMoveTime = e.timeStamp;
+    });
+
+    const release = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      flower.classList.remove('is-dragging');
+      // Holding still before letting go means no fling.
+      if (e.timeStamp - lastMoveTime > 120) speed = 0;
+      if (flower.hasPointerCapture(e.pointerId)) flower.releasePointerCapture(e.pointerId);
+    };
+    flower.addEventListener('pointerup', release);
+    flower.addEventListener('pointercancel', release);
+
+    const spin = (now) => {
+      const dt = Math.min(0.05, (now - lastFrame) / 1000);
+      lastFrame = now;
+      if (!dragging) {
+        // Ease the speed back towards the normal spin, like air resistance on a pinwheel.
+        speed = BASE_SPEED + (speed - BASE_SPEED) * Math.exp(-dt / (SETTLE_TIME / 3));
+        angle += speed * dt;
+      }
+      angle %= 360;
+      flower.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+      requestAnimationFrame(spin);
+    };
+    requestAnimationFrame(spin);
   }
 })();

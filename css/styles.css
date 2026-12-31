@@ -304,6 +304,21 @@ html.lenis body {
   animation: spin 3.5s linear infinite;
 }
 
+/* Easter egg: once js/main.js takes over the spin, the flower can be grabbed
+   and flung (see "Spinning flower" in main.js) */
+.hero__flower.is-draggable {
+  animation: none;
+  cursor: grab;
+  touch-action: none; /* let a finger spin it instead of scrolling */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero__flower.is-dragging {
+  cursor: grabbing;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
