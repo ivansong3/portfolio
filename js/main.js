@@ -7,11 +7,10 @@
  * 4. Work-history column lines grow in when the list scrolls into view
  * 5. Work-history row hover that keeps tracking the pointer while the page scrolls
  *    (on the narrow 2-column layout the preview card follows the cursor instead)
+ * 6. Easter egg: grab the spinning logo flower and fling it; it slowly eases back
+ *    to its normal speed, like a pinwheel
  *
- * 6. Spinning logo flower: drag it to spin it faster; it eases back to its normal speed
- *
- * Simpler hover effects (case image zoom, "View project" arrow) are pure CSS —
- * see css/styles.css. Without JS the flower still spins with a CSS animation.
+ * Simpler hover effects (case image zoom, "View project" arrow) are pure CSS — see css/styles.css.
  */
 (function () {
   'use strict';
@@ -178,68 +177,64 @@
     window.addEventListener('scroll', () => requestAnimationFrame(syncHoverToPointer), { passive: true });
   }
 
-  /* ---------- 6. Spinning flower (drag-to-spin easter egg) ---------- */
+  /* ---------- 6. Logo flower you can fling ---------- */
+  // Takes over from the CSS spin (which stays as the no-JS fallback).
   const flower = document.querySelector('[data-spin]');
   if (flower && window.PointerEvent) {
-    const BASE_SPEED = reduceMotion ? 0 : 360 / 3.5; // deg/s, same as the old CSS spin
-    const MAX_SPEED = 2880; // deg/s, so a hard fling stays readable
-    const SETTLE_TIME = 3.5; // s, how long a fling takes to mostly wear off
+    const IDLE_SPEED = reduceMotion ? 0 : 360 / 3.5; // deg/s, same as the CSS animation
+    const MAX_SPEED = 1800; // deg/s; much faster and the petals strobe
+    const FLING_BOOST = 1.5; // makes a flick feel livelier than the raw hand speed
+    const SLOWDOWN = 2; // seconds; higher = coasts for longer
+    const SAMPLE_MS = 100; // hand speed is measured over the last 100ms of the drag
 
     let angle = 0;
-    let speed = BASE_SPEED;
-    let dragging = false;
-    let lastPointerAngle = 0;
-    let lastMoveTime = 0;
-    let lastFrame = performance.now();
+    let speed = IDLE_SPEED;
+    let last = null;
+    let drag = null; // { id, pointerAngle, samples: [{ t, turned }] }
 
     const pointerAngle = (e) => {
       const r = flower.getBoundingClientRect();
-      return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI;
+      return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * (180 / Math.PI);
     };
-    // Smallest signed difference between two angles, in degrees.
-    const angleDelta = (a, b) => ((a - b + 540) % 360) - 180;
 
-    flower.classList.add('is-draggable');
+    flower.style.animation = 'none';
+    flower.classList.add('is-grabbable');
+    flower.addEventListener('dragstart', (e) => e.preventDefault()); // no ghost image
 
     flower.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      lastPointerAngle = pointerAngle(e);
-      lastMoveTime = e.timeStamp;
-      speed = 0; // grabbing it stops it, like catching a pinwheel
+      if (drag || e.button !== 0) return;
       flower.setPointerCapture(e.pointerId);
-      flower.classList.add('is-dragging');
-      e.preventDefault();
+      flower.classList.add('is-grabbed');
+      drag = { id: e.pointerId, pointerAngle: pointerAngle(e), samples: [] };
     });
 
     flower.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const a = pointerAngle(e);
-      const d = angleDelta(a, lastPointerAngle);
-      const dt = Math.max(1, e.timeStamp - lastMoveTime) / 1000;
-      angle += d;
-      // Smoothed angular speed of the hand, used as the fling speed on release.
-      speed = clamp(lerp(speed, d / dt, 0.5), -MAX_SPEED, MAX_SPEED);
-      lastPointerAngle = a;
-      lastMoveTime = e.timeStamp;
+      if (!drag || e.pointerId !== drag.id) return;
+      const now = pointerAngle(e);
+      // Shortest way round, so crossing the +-180deg seam doesn't jump.
+      const turned = ((now - drag.pointerAngle + 540) % 360) - 180;
+      drag.pointerAngle = now;
+      drag.samples.push({ t: performance.now(), turned });
+      angle += turned;
     });
 
     const release = (e) => {
-      if (!dragging) return;
-      dragging = false;
-      flower.classList.remove('is-dragging');
-      // Holding still before letting go means no fling.
-      if (e.timeStamp - lastMoveTime > 120) speed = 0;
-      if (flower.hasPointerCapture(e.pointerId)) flower.releasePointerCapture(e.pointerId);
+      if (!drag || e.pointerId !== drag.id) return;
+      const since = performance.now() - SAMPLE_MS;
+      const turned = drag.samples.reduce((sum, s) => (s.t >= since ? sum + s.turned : sum), 0);
+      speed = reduceMotion ? 0 : clamp((turned / SAMPLE_MS) * 1000 * FLING_BOOST, -MAX_SPEED, MAX_SPEED);
+      drag = null;
+      flower.classList.remove('is-grabbed');
     };
     flower.addEventListener('pointerup', release);
     flower.addEventListener('pointercancel', release);
+    flower.addEventListener('lostpointercapture', release);
 
-    const spin = (now) => {
-      const dt = Math.min(0.05, (now - lastFrame) / 1000);
-      lastFrame = now;
-      if (!dragging) {
-        // Ease the speed back towards the normal spin, like air resistance on a pinwheel.
-        speed = BASE_SPEED + (speed - BASE_SPEED) * Math.exp(-dt / (SETTLE_TIME / 3));
+    const spin = (time) => {
+      const dt = last === null ? 0 : Math.min((time - last) / 1000, 0.1);
+      last = time;
+      if (!drag) {
+        speed = lerp(speed, IDLE_SPEED, 1 - Math.exp(-dt / SLOWDOWN));
         angle += speed * dt;
       }
       angle %= 360;

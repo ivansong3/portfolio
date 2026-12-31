@@ -304,18 +304,16 @@ html.lenis body {
   animation: spin 3.5s linear infinite;
 }
 
-/* Easter egg: once js/main.js takes over the spin, the flower can be grabbed
-   and flung (see "Spinning flower" in main.js) */
-.hero__flower.is-draggable {
-  animation: none;
+/* Easter egg: js/main.js lets you grab and fling the flower */
+.hero__flower.is-grabbable {
   cursor: grab;
-  touch-action: none; /* let a finger spin it instead of scrolling */
-  user-select: none;
+  touch-action: none;
   -webkit-user-select: none;
-  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
-.hero__flower.is-dragging {
+.hero__flower.is-grabbed {
   cursor: grabbing;
 }
 
