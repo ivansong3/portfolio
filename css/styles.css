@@ -629,7 +629,7 @@ html.lenis body {
   width: 1px;
   height: 0%;
   border-left: 1px solid var(--line-dark);
-  transition: height 3s cubic-bezier(0.42, 0, 0.58, 1);
+  transition: height 3s cubic-bezier(0.55, 0, 0.45, 1);
 }
 
 .history__divider--1 {
