@@ -286,7 +286,7 @@ html.lenis body {
 }
 
 /* Photo fan: three same-size transparent layers in one grid cell. With a mouse
-   they rest stacked and spring out to the full fan on hover. Touch screens and
+   they rest stacked and glide out to the full fan on hover. Touch screens and
    reduced motion always show the full fan. */
 .hero__asset--photos {
   display: grid;
@@ -305,7 +305,7 @@ html.lenis body {
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero__photo {
-    transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); /* settles without overshoot */
   }
 
   .hero__photo--center {
@@ -320,12 +320,6 @@ html.lenis body {
   .hero__photo--right {
     transform-origin: 82% 50%;
     transform: translateX(-12%) rotate(-5deg);
-  }
-
-  .hero__asset--photos:hover .hero__photo {
-    /* Spring with about 10% overshoot (damping ratio 0.6) */
-    transition-duration: 0.7s;
-    transition-timing-function: linear(0, 0.034, 0.121, 0.239, 0.374, 0.511, 0.64, 0.757, 0.856, 0.936, 0.998, 1.043, 1.072, 1.089, 1.095, 1.093, 1.086, 1.075, 1.062, 1.049, 1.037, 1.025, 1.016, 1.008, 1.001, 0.997, 0.994, 0.992, 0.991, 0.991, 0.992, 0.993, 1);
   }
 
   /* The main photo straightens, lifts and grows as the other two fan out */
