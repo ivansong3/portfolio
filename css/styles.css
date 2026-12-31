@@ -244,7 +244,7 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   height: calc(100svh - 112px);
-  min-height: 780px; /* the pictures share the leftover height, so don't let short windows shrink them */
+  min-height: 720px; /* the pictures share the leftover height, so don't let short windows shrink them */
   background-color: var(--page-bg);
   background-image: radial-gradient(circle, #dbdedc 1.5px, transparent 1.5px);
   background-size: 32px 32px;
@@ -344,12 +344,11 @@ html.lenis body {
 .hero__img,
 .hero__flower {
   display: block;
-  max-height: 100%;
+  max-height: min(100%, 190px); /* don't balloon in tall windows */
   object-fit: contain; /* never distort when the column is narrower than the row is tall */
 }
 
 .hero__flower {
-  align-self: stretch;
   animation: spin 3.5s linear infinite;
 }
 
@@ -853,6 +852,11 @@ html.lenis body {
 
   .site-nav__links {
     flex: none;
+  }
+
+  .hero__img,
+  .hero__flower {
+    max-height: min(100%, 140px); /* keeps the art in scale with the narrower photos */
   }
 
   .hero__asset--logos {
