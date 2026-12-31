@@ -627,7 +627,7 @@ html.lenis body {
   justify-self: start;
   width: 1px;
   height: 0%;
-  border-left: 1px solid #1b1e1c;
+  border-left: 1px solid var(--line-dark);
   transition: height 3s cubic-bezier(0.7, 0, 0.25, 1); /* slow start, then glides to a stop */
 }
 
