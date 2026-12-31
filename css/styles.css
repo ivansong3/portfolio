@@ -292,29 +292,29 @@ html.lenis body {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  pointer-events: none;
 }
 
 .hero__photo {
   grid-area: 1 / 1;
 }
 
-/* Never moves and spans the whole fan, so the hover area stays steady */
 .hero__photo--center {
   position: relative;
   z-index: 1;
-  pointer-events: auto;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero__photo--left,
-  .hero__photo--right {
+  .hero__photo {
     transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .hero__photo--center {
+    transform: rotate(-3deg) scale(0.97);
   }
 
   .hero__photo--left {
     transform-origin: 18% 48%;
-    transform: translateX(12%) rotate(5deg);
+    transform: translate(12%, 2%) rotate(5deg);
   }
 
   .hero__photo--right {
@@ -322,12 +322,20 @@ html.lenis body {
     transform: translateX(-12%) rotate(-5deg);
   }
 
-  .hero__asset--photos:hover .hero__photo--left,
-  .hero__asset--photos:hover .hero__photo--right {
-    transform: translateX(0) rotate(0deg);
+  .hero__asset--photos:hover .hero__photo {
     /* Spring with about 10% overshoot (damping ratio 0.6) */
     transition-duration: 0.7s;
     transition-timing-function: linear(0, 0.034, 0.121, 0.239, 0.374, 0.511, 0.64, 0.757, 0.856, 0.936, 0.998, 1.043, 1.072, 1.089, 1.095, 1.093, 1.086, 1.075, 1.062, 1.049, 1.037, 1.025, 1.016, 1.008, 1.001, 0.997, 0.994, 0.992, 0.991, 0.991, 0.992, 0.993, 1);
+  }
+
+  /* The main photo straightens, lifts and grows as the other two fan out */
+  .hero__asset--photos:hover .hero__photo--center {
+    transform: translateY(-2%) scale(1.06);
+  }
+
+  .hero__asset--photos:hover .hero__photo--left,
+  .hero__asset--photos:hover .hero__photo--right {
+    transform: translateX(0) rotate(0deg);
   }
 }
 
